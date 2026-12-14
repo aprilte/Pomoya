@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1500" viewBox="0 0 2000 1500">
+  <defs>
+    <linearGradient id="sea" x2=".28" y2="1">
+      <stop stop-color="#bbd4c8"/><stop offset=".35" stop-color="#679da9"/><stop offset="1" stop-color="#20495a"/>
+    </linearGradient>
+    <linearGradient id="island" x2=".65" y2=".8">
+      <stop stop-color="#334943"/><stop offset=".55" stop-color="#687046"/><stop offset="1" stop-color="#c89150"/>
+    </linearGradient>
+    <pattern id="ripples" width="237" height="52" patternUnits="userSpaceOnUse">
+      <path d="M8 16q44 3 107 -1m37 24q30 1 61 -2" stroke="#e4ede1" opacity=".23" fill="none" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path fill="#83969a" d="M0 948q141 -55 241 -15t162 19 223 9l192 5 240 -21q70 -22 125 -5t144 10l260 9 425 -24v48H0z"/>
+  <path fill="url(#sea)" d="M0 967h2000v533H0z"/>
+  <path fill="url(#ripples)" d="M0 967h2000v533H0z"/>
+  <path fill="#354d50" d="M370 967q26 -7 46 -30t68 -31l44 -6q37 1 59 30l25 34z"/>
+  <path fill="url(#island)" d="M893 971q6 -33 32 -54t53 -11l24 15 22 -6q40 2 59 54zM1194 972q42 -20 81 -42l53 -11 61 -16 34 8 26 -6q53 4 88 27t86 32l18 13zM1648 965q23 -41 49 -52 28 -3 56 10 54 -33 115 -45t132 16v75z"/>
+  <path fill="#e1bb7e" d="M943 991l40 -14 206 -3 142 6 169 -6 99 6 401 -3v14l-461 -3 -236 3 -137 -7z"/>
+  <path fill="#263e3b" opacity=".29" d="M896 977l193 -2 -32 17 -69 12 -52 -11zM1210 987l427 1 -21 19 -98 17 -96 -3 -123 -13z"/>
+  <path fill="#263f39" d="M0 820l57 -10 -23 -12 47 -5 19 -14 13 9 -15 7 28 9 -21 6 33 11 -19 6 34 10 -22 7 23 10 -32 7 28 11 -36 7 59 6 -29 14 48 4 -39 16 -31 9 33 10 -27 13 79 15 -207 20zm252 151l20 -64 23 -6 -11 -7 29 1 16 -14 9 5 -11 9 42 -7 -19 15 27 -3 -16 13 -25 6 14 5 -31 9 -10 19 21 3 -20 8z"/>
+  <path fill="#485959" d="M0 974l780 5v43L0 1082z"/>
+  <path fill="#273f47" d="M0 1002l779 -21 -2 69L0 1153z"/>
+  <g stroke="#e3e3d2" fill="#47616b" stroke-width="4">
+    <path d="M407 1024l165 -10 -17 13 -134 10zM538 1011l108 -5 -12 9 -88 8z"/>
+    <path fill="#f3eddc" d="M480 1019l9 -12 30 -1 6 10zM568 1009l8 -13 21 -1 4 11z"/>
+  </g>
+</svg>

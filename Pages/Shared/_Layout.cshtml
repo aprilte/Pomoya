@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f6f1" />
+    <title>@ViewData["Title"] | Pomoya</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" asp-area="" asp-page="/Index" aria-label="Pomoya ホーム">
+            <span class="brand-mark" aria-hidden="true">p</span>
+            <span>pomoya</span>
+        </a>
+        <span class="header-note">気持ちに寄り添う、集中の時間</span>
+    </header>
+    <div class="page-content">
+        @RenderBody()
+    </div>
+    <footer class="site-footer">無理せず、あなたのペースで。</footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

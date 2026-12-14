@@ -1,0 +1,78 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "気持ちに寄り添うポモドーロタイマー";
+}
+
+<main class="workspace">
+    <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">YOUR GENTLE FOCUS SPACE</p>
+        <h1 id="page-title">今日の自分に、ちょうどいい集中を。</h1>
+        <p class="intro-copy">気持ちを選んで、できるところから。小さな一歩を応援します。</p>
+    </section>
+
+    <section class="timer-card" aria-label="ポモドーロタイマー">
+        <div class="mode-switch" role="group" aria-label="タイマーモード">
+            <button class="mode-button is-active" type="button" data-mode="focus" aria-pressed="true">集中</button>
+            <button class="mode-button" type="button" data-mode="break" aria-pressed="false">ひと休み</button>
+        </div>
+
+        <div class="timer-face" aria-live="off">
+            <partial name="_Harbor" />
+            <div class="clock-panel">
+                <span id="timer" class="timer" role="timer" aria-label="残り時間">25:00</span>
+                <span id="mode-label" class="mode-label">自分のペースで大丈夫</span>
+            </div>
+        </div>
+
+        <div class="timer-controls">
+            <button id="start-button" class="primary-button" type="button">はじめる</button>
+            <button id="reset-button" class="reset-button" type="button">リセット</button>
+            <button id="pip-button" class="reset-button" type="button">PiPで表示</button>
+        </div>
+        <p id="pip-status" class="status" role="status"></p>
+
+        <div class="divider"></div>
+
+        <div class="feeling-picker">
+            <p class="feeling-title">今の気分を選んでみよう</p>
+            <div class="feeling-options" role="group" aria-label="今の気分">
+                <button class="feeling-button is-selected" type="button" data-feeling="穏やか" aria-pressed="true">
+                    <span aria-hidden="true">🌿</span><span>穏やか</span>
+                </button>
+                <button class="feeling-button" type="button" data-feeling="やる気" aria-pressed="false">
+                    <span aria-hidden="true">☀️</span><span>やる気</span>
+                </button>
+                <button class="feeling-button" type="button" data-feeling="おつかれ" aria-pressed="false">
+                    <span aria-hidden="true">☁️</span><span>おつかれ</span>
+                </button>
+            </div>
+            <p id="feeling-message" class="feeling-message" aria-live="polite">穏やかな気持ちで、ひとつずつ。</p>
+        </div>
+    </section>
+
+    <p id="session-count" class="session-count" aria-live="polite">今日の集中セッション <strong>0</strong> 回</p>
+
+    <section class="media-card" aria-labelledby="playlist-title">
+        <p class="eyebrow">SOUNDS OF THE HARBOR</p>
+        <h2 id="playlist-title">海辺のプレイリスト</h2>
+        <p>好きな音楽と一緒に集中。曲が替わると、サムネイルの色が8秒かけて空に広がります。</p>
+        <form id="playlist-form" data-thumbnail-base="@Url.Content("~/api/thumbnails/")">
+            <label for="playlist">YouTube プレイリストのURLまたはID</label>
+            <input id="playlist" required type="text" placeholder="https://www.youtube.com/playlist?list=…" spellcheck="false" />
+            <button class="primary-button" type="submit">プレイリストを開く</button>
+        </form>
+        <p id="player-status" class="status" role="status"></p>
+        <div id="player-region" hidden>
+            <div id="player-slot"></div>
+            <button id="close-player" type="button" class="reset-button">再生を終了する</button>
+        </div>
+        <p id="color-status" class="status" role="status"></p>
+    </section>
+
+</main>
+
+@section Scripts {
+    <script type="module" src="~/js/site.js" asp-append-version="true"></script>
+    <script type="module" src="~/js/harbor.js" asp-append-version="true"></script>
+}

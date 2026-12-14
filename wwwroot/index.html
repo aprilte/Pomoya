@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f6f1" />
+    <title>気持ちに寄り添うポモドーロタイマー | Pomoya</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="Pomoya ホーム">
+            <span class="brand-mark" aria-hidden="true">p</span>
+            <span>pomoya</span>
+        </a>
+        <span class="header-note">気持ちに寄り添う、集中の時間</span>
+    </header>
+    <div class="page-content">
+        <main class="workspace">
+            <section class="intro" aria-labelledby="page-title">
+                <p class="eyebrow">YOUR GENTLE FOCUS SPACE</p>
+                <h1 id="page-title">今日の自分に、ちょうどいい集中を。</h1>
+                <p class="intro-copy">気持ちを選んで、できるところから。小さな一歩を応援します。</p>
+            </section>
+
+            <section class="timer-card" aria-label="ポモドーロタイマー">
+                <div class="mode-switch" role="group" aria-label="タイマーモード">
+                    <button class="mode-button is-active" type="button" data-mode="focus" aria-pressed="true">集中</button>
+                    <button class="mode-button" type="button" data-mode="break" aria-pressed="false">ひと休み</button>
+                </div>
+
+                <div class="timer-face" aria-live="off">
+                    <svg class="harbor" viewBox="0 0 2000 1500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="clear-sky" x2="0" y2="1">
+                                <stop stop-color="#357cb8" /><stop offset=".68" stop-color="#8ecae1" /><stop offset="1" stop-color="#f8deae" />
+                            </linearGradient>
+                            <linearGradient id="sky-fade" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                                <stop stop-color="white" stop-opacity=".85" />
+                                <stop offset=".7" stop-color="white" stop-opacity=".63" />
+                                <stop offset="1" stop-color="white" stop-opacity="0" />
+                            </linearGradient>
+                            <mask id="haze"><rect width="2000" height="960" fill="url(#sky-fade)" /></mask>
+                            <radialGradient id="mist">
+                                <stop stop-color="#fff" stop-opacity=".9" />
+                                <stop offset=".62" stop-color="#fff" stop-opacity=".52" />
+                                <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                            </radialGradient>
+                            <g id="cloud-bank" fill="url(#mist)">
+                                <ellipse cx="70" cy="0" rx="155" ry="38" />
+                                <ellipse cx="176" cy="-24" rx="122" ry="62" />
+                                <ellipse cx="310" cy="-8" rx="138" ry="42" />
+                            </g>
+                            <pattern id="cloud-field" width="2000" height="1000" patternUnits="userSpaceOnUse">
+                                <use href="#cloud-bank" transform="translate(40 430) scale(1.35)" />
+                                <use href="#cloud-bank" transform="translate(1400 265) scale(.8)" />
+                                <use href="#cloud-bank" transform="translate(920 665) scale(.57)" />
+                            </pattern>
+                        </defs>
+                        <rect width="2000" height="980" fill="url(#clear-sky)" />
+                        <rect id="sky-tint" width="2000" height="960" fill="#70abd3" mask="url(#haze)" />
+                        <rect class="clouds" x="-2000" width="4000" height="800" fill="url(#cloud-field)" />
+                        <image href="/images/harbor.svg" width="2000" height="1500" />
+                    </svg>
+                    <div class="clock-panel">
+                        <span id="timer" class="timer" role="timer" aria-label="残り時間">25:00</span>
+                        <span id="mode-label" class="mode-label">自分のペースで大丈夫</span>
+                    </div>
+                </div>
+
+                <div class="timer-controls">
+                    <button id="start-button" class="primary-button" type="button">はじめる</button>
+                    <button id="reset-button" class="reset-button" type="button">リセット</button>
+                    <button id="pip-button" class="reset-button" type="button">PiPで表示</button>
+                </div>
+                <p id="pip-status" class="status" role="status"></p>
+
+                <div class="divider"></div>
+
+                <div class="feeling-picker">
+                    <p class="feeling-title">今の気分を選んでみよう</p>
+                    <div class="feeling-options" role="group" aria-label="今の気分">
+                        <button class="feeling-button is-selected" type="button" data-feeling="穏やか" aria-pressed="true">
+                            <span aria-hidden="true">🌿</span><span>穏やか</span>
+                        </button>
+                        <button class="feeling-button" type="button" data-feeling="やる気" aria-pressed="false">
+                            <span aria-hidden="true">☀️</span><span>やる気</span>
+                        </button>
+                        <button class="feeling-button" type="button" data-feeling="おつかれ" aria-pressed="false">
+                            <span aria-hidden="true">☁️</span><span>おつかれ</span>
+                        </button>
+                    </div>
+                    <p id="feeling-message" class="feeling-message" aria-live="polite">穏やかな気持ちで、ひとつずつ。</p>
+                </div>
+            </section>
+
+            <p id="session-count" class="session-count" aria-live="polite">今日の集中セッション <strong>0</strong> 回</p>
+
+            <section class="media-card" aria-labelledby="playlist-title">
+                <p class="eyebrow">SOUNDS OF THE HARBOR</p>
+                <h2 id="playlist-title">海辺のプレイリスト</h2>
+                <p>好きな音楽と一緒に集中。曲が替わると、サムネイルの色が8秒かけて空に広がります。</p>
+                <form id="playlist-form" data-thumbnail-base="/api/thumbnails/">
+                    <label for="playlist">YouTube プレイリストのURLまたはID</label>
+                    <input id="playlist" required type="text" placeholder="https://www.youtube.com/playlist?list=…" spellcheck="false" />
+                    <button class="primary-button" type="submit">プレイリストを開く</button>
+                </form>
+                <p id="player-status" class="status" role="status"></p>
+                <div id="player-region" hidden>
+                    <div id="player-slot"></div>
+                    <button id="close-player" type="button" class="reset-button">再生を終了する</button>
+                </div>
+                <p id="color-status" class="status" role="status"></p>
+            </section>
+        </main>
+    </div>
+    <footer class="site-footer">無理せず、あなたのペースで。</footer>
+    <script type="module" src="/js/site.js"></script>
+    <script type="module" src="/js/harbor.js"></script>
+</body>
+</html>

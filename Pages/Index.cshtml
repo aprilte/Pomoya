@@ -57,6 +57,15 @@
         <p class="eyebrow">SOUNDS OF THE HARBOR</p>
         <h2 id="playlist-title">海辺のプレイリスト</h2>
         <p>好きな音楽と一緒に集中。曲が替わると、サムネイルの色が8秒かけて空に広がります。</p>
+        <form id="video-form">
+            <label for="video-url">YouTube 動画のURLを追加</label>
+            <input id="video-url" required type="url" placeholder="https://www.youtube.com/watch?v=…" />
+            <button class="primary-button" type="submit">動画を追加</button>
+        </form>
+        <p id="video-status" class="status" role="status"></p>
+        <ol id="video-list" class="video-list" aria-label="作成したプレイリスト"></ol>
+        <button id="play-videos" class="primary-button" type="button" disabled>作成したリストを再生</button>
+        <p>または、公開プレイリストを開く</p>
         <form id="playlist-form" data-thumbnail-base="@Url.Content("~/api/thumbnails/")">
             <label for="playlist">YouTube プレイリストのURLまたはID</label>
             <input id="playlist" required type="text" placeholder="https://www.youtube.com/playlist?list=…" spellcheck="false" />

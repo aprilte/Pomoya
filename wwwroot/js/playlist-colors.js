@@ -11,6 +11,22 @@ export function playlistId(input) {
     return id && valid.test(id) ? id : null;
 }
 
+export function youtubeVideoId(input) {
+    let url;
+    try { url = new URL(input.trim()); }
+    catch { return null; }
+    if (!["https:", "http:"].includes(url.protocol)) return null;
+
+    let id;
+    if (url.hostname === "youtu.be") {
+        id = /^\/([^/]+)\/?$/.exec(url.pathname)?.[1];
+    } else if (["youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com"].includes(url.hostname)) {
+        id = url.pathname === "/watch" ? url.searchParams.get("v")
+            : /^\/(?:shorts|embed|live)\/([^/]+)\/?$/.exec(url.pathname)?.[1];
+    }
+    return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+}
+
 export function skyColor(pixels) {
     const bins = Array.from({ length: 12 }, () => ({ weight: 0, rgb: [0, 0, 0] }));
     let light = 0, count = 0;

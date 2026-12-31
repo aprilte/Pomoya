@@ -1,4 +1,4 @@
-import { playlistId, skyColor } from "./playlist-colors.js";
+import { playlistId, skyColor, youtubeVideoId } from "./playlist-colors.js";
 
 const tint = document.querySelector("#sky-tint");
 const moodColors = { 穏やか: "#70abd3", やる気: "#e9ae82", おつかれ: "#a69bbc" };
@@ -19,6 +19,114 @@ const colorStatus = document.querySelector("#color-status");
 let apiReady;
 let player, poll, track, trackColor;
 let generation = 0;
+const videoForm = document.querySelector("#video-form");
+const videoInput = document.querySelector("#video-url");
+const videoList = document.querySelector("#video-list");
+const videoStatus = document.querySelector("#video-status");
+const playVideos = document.querySelector("#play-videos");
+const storageKey = "pomoya.videos.v1";
+let videos = [];
+let currentVideo = null;
+let usingVideos = false;
+
+function renderVideos() {
+    const items = videos.map((id, index) => {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = `https://www.youtube.com/watch?v=${id}`;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = `動画 ${index + 1} (${id})`;
+        const play = document.createElement("button");
+        play.type = "button";
+        play.className = "reset-button";
+        play.textContent = "再生";
+        play.setAttribute("aria-label", `動画 ${index + 1} を再生`);
+        play.addEventListener("click", () => openPlayer({ video: id }));
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "reset-button";
+        remove.textContent = "削除";
+        remove.setAttribute("aria-label", `動画 ${index + 1} を削除`);
+        remove.addEventListener("click", () => updateVideos(list => list.filter(video => video !== id)));
+        item.append(link, " ", play, " ", remove);
+        return item;
+    });
+    videoList.replaceChildren(...items);
+    playVideos.disabled = videos.length === 0;
+}
+
+function parseVideos(stored) {
+    if (!stored) return [];
+    const parsed = JSON.parse(stored);
+    if (!Array.isArray(parsed) || parsed.some(id => typeof id !== "string" || !/^[A-Za-z0-9_-]{11}$/.test(id)) ||
+        new Set(parsed).size !== parsed.length) throw new Error("Invalid saved playlist");
+    return parsed;
+}
+
+function showVideos(next) {
+    videos = next;
+    if (usingVideos && !videos.includes(currentVideo)) closePlayer();
+    renderVideos();
+}
+
+async function updateVideos(change) {
+    if (!window.navigator?.locks) {
+        videoStatus.textContent = "このブラウザーでは安全にリストを保存できません。ブラウザーを更新してください。";
+        return false;
+    }
+    try {
+        return await window.navigator.locks.request(storageKey, () => {
+            const latest = parseVideos(window.localStorage.getItem(storageKey));
+            const next = change(latest);
+            if (!next) {
+                showVideos(latest);
+                videoStatus.textContent = "この動画はすでにリストにあります。";
+                return false;
+            }
+            window.localStorage.setItem(storageKey, JSON.stringify(next));
+            showVideos(next);
+            videoStatus.textContent = "";
+            return true;
+        });
+    } catch (error) {
+        console.warn("Playlist could not be saved:", error);
+        videoStatus.textContent = "リストを保存できませんでした。変更は反映されていません。";
+        return false;
+    }
+}
+
+try {
+    videos = parseVideos(window.localStorage.getItem(storageKey));
+} catch (error) {
+    console.warn("Playlist could not be loaded:", error);
+    videoStatus.textContent = "保存したリストを読み込めませんでした。";
+}
+renderVideos();
+
+window.addEventListener("storage", event => {
+    if (event.key !== storageKey && event.key !== null) return;
+    try {
+        showVideos(parseVideos(event.key === null ? null : event.newValue));
+    } catch (error) {
+        console.warn("Playlist could not be synchronized:", error);
+        videoStatus.textContent = "他のタブのリストを読み込めませんでした。";
+    }
+});
+
+videoForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const id = youtubeVideoId(videoInput.value);
+    if (!id) {
+        videoStatus.textContent = "YouTube動画のURLを入力してください。";
+        return;
+    }
+    if (await updateVideos(list => list.includes(id) ? null : [...list, id])) videoInput.value = "";
+});
+
+playVideos.addEventListener("click", () => {
+    if (videos.length) openPlayer({ video: videos[0] });
+});
 
 function loadApi() {
     if (window.YT?.Player) return Promise.resolve(window.YT);
@@ -87,6 +195,8 @@ function closePlayer() {
     pendingImage?.abort();
     player?.destroy();
     player = null;
+    currentVideo = null;
+    usingVideos = false;
     track = null;
     if (trackColor) changeSky(mood);
     trackColor = null;
@@ -102,14 +212,10 @@ document.querySelectorAll(".feeling-button").forEach(button => button.addEventLi
     if (!trackColor) changeSky(mood);
 }));
 
-form.addEventListener("submit", async event => {
-    event.preventDefault();
-    const id = playlistId(document.querySelector("#playlist").value);
-    if (!id) {
-        playerStatus.textContent = "list= を含むYouTubeのURLか、公開プレイリストのIDを入力してください。";
-        return;
-    }
+async function openPlayer({ video, playlist }) {
     closePlayer();
+    usingVideos = Boolean(video);
+    currentVideo = video || null;
     const token = generation;
     region.hidden = false;
     playerStatus.textContent = "YouTubeプレイヤーを読み込み中…";
@@ -118,23 +224,50 @@ form.addEventListener("submit", async event => {
         if (token !== generation) return;
         const mount = document.createElement("div");
         document.querySelector("#player-slot").replaceChildren(mount);
+        function advance(message) {
+            const nextIndex = videos.indexOf(currentVideo) + 1;
+            if (nextIndex > 0 && nextIndex < videos.length) {
+                currentVideo = videos[nextIndex];
+                playerStatus.textContent = message;
+                player.loadVideoById(currentVideo);
+            } else {
+                playerStatus.textContent = message + "リストの再生が終了しました。";
+            }
+        }
         player = new yt.Player(mount, {
             width: "100%", height: "250",
-            playerVars: { listType: "playlist", list: id, playsinline: 1, origin: location.origin },
+            playerVars: {
+                ...(playlist ? { listType: "playlist", list: playlist } : {}),
+                playsinline: 1, origin: location.origin
+            },
             events: {
-                onReady: () => {
+                onReady: ({ target } = {}) => {
                     if (token !== generation) return;
-                    playerStatus.textContent = "プレイヤーの再生ボタンで音楽を開始できます。";
+                    if (video) {
+                        target.loadVideoById(video);
+                        playerStatus.textContent = "動画を読み込み中…";
+                    } else {
+                        playerStatus.textContent = "プレイヤーの再生ボタンで音楽を開始できます。";
+                    }
                     poll = window.setInterval(syncTrack, 1500);
                 },
                 onStateChange: ({ data }) => {
-                    if (token !== generation || data !== yt.PlayerState.PLAYING) return;
+                    if (token !== generation) return;
+                    if (usingVideos && data === yt.PlayerState.ENDED) {
+                        advance("");
+                        return;
+                    }
+                    if (data !== yt.PlayerState.PLAYING) return;
                     playerStatus.textContent = "プレイリスト再生中";
                     syncTrack();
                 },
                 onError: ({ data }) => {
                     if (token !== generation) return;
-                    playerStatus.textContent = `YouTubeで再生できません（${data}）。公開・埋め込み可能なプレイリストを選んでください。`;
+                    if (usingVideos) advance(`動画を再生できません（${data}）。`);
+                    else playerStatus.textContent = `YouTubeで再生できません（${data}）。公開・埋め込み可能なプレイリストを選んでください。`;
+                },
+                onAutoplayBlocked: () => {
+                    if (token === generation) playerStatus.textContent = "自動再生がブロックされました。プレイヤーの再生ボタンを押してください。";
                 }
             }
         });
@@ -143,4 +276,14 @@ form.addEventListener("submit", async event => {
         closePlayer();
         playerStatus.textContent = error.message;
     }
+}
+
+form.addEventListener("submit", event => {
+    event.preventDefault();
+    const id = playlistId(document.querySelector("#playlist").value);
+    if (!id) {
+        playerStatus.textContent = "list= を含むYouTubeのURLか、公開プレイリストのIDを入力してください。";
+        return;
+    }
+    openPlayer({ playlist: id });
 });

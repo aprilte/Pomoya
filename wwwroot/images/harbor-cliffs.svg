@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1500">
+  <defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#a9d1c9"/><stop offset="1" stop-color="#315f70"/></linearGradient><pattern id="w" width="220" height="52" patternUnits="userSpaceOnUse"><path d="M12 14h72m60 27h50" stroke="#edf4e5" opacity=".27" stroke-width="3"/></pattern></defs>
+  <path d="M0 970h2000v530H0z" fill="url(#s)"/><path d="M0 970h2000v530H0z" fill="url(#w)"/>
+  <path d="M0 787l170 32 70 86 104 5 87 69-22 60L0 1100z" fill="#d6c3a0"/>
+  <path d="M0 781q100 12 171 34l71 84 100 8 89 71-145-24-83-37-70 8L0 900z" fill="#789577"/>
+  <path d="M0 858l93 13 62 95 56 32-49 41L0 1071z" fill="#bdad91"/>
+  <path d="M2000 855l-121-22-87 46-76 9-75 87 56 33 303 73z" fill="#d7c6a6"/>
+  <path d="M2000 849l-120-22-88 46-77 9-75 91 113-37 92 6 155-30z" fill="#779477"/>
+  <g fill="#456955"><path d="M38 809l27-70 27 70zM102 822l29-78 29 78zM1772 885l23-58 24 58zM1850 852l29-73 29 73zM1930 865l25-64 25 64z"/></g>
+  <path d="M820 1080l155-8-20 18-100 5z" fill="#f9f4e4"/>
+</svg>

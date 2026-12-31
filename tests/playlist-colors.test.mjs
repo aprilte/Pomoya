@@ -1,6 +1,24 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { playlistId, skyColor } from "../wwwroot/js/playlist-colors.js";
+import { playlistId, skyColor, youtubeVideoId } from "../wwwroot/js/playlist-colors.js";
+
+test("accepts supported YouTube video URLs and rejects malformed or unrelated links", () => {
+    const id = "M7lc1UVf-VE";
+    for (const url of [
+        `https://www.youtube.com/watch?v=${id}&list=PLabcdefghijk`,
+        `https://youtu.be/${id}?t=5`,
+        `https://m.youtube.com/shorts/${id}`,
+        `https://www.youtube.com/embed/${id}`,
+        `https://www.youtube.com/live/${id}`
+    ]) assert.equal(youtubeVideoId(url), id);
+    for (const url of [
+        `https://youtube.com.evil.example/watch?v=${id}`,
+        `https://youtube.com/playlist?list=${id}`,
+        `https://youtu.be/${id}/extra`,
+        "https://youtube.com/watch?v=short",
+        `javascript://youtube.com/watch?v=${id}`
+    ]) assert.equal(youtubeVideoId(url), null);
+});
 
 test("accepts a playlist from a watch link but not a different host or a video-only link", () => {
     const id = "PLabcdefghijk";

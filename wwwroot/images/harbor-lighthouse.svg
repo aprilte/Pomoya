@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1500">
+  <defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#a8d1c9"/><stop offset="1" stop-color="#28596f"/></linearGradient><pattern id="w" width="210" height="55" patternUnits="userSpaceOnUse"><path d="M18 20h70m60 22h45" stroke="#e6f4e4" opacity=".27" stroke-width="3"/></pattern></defs>
+  <path d="M0 946q230-58 470-2t410-4q225-66 460 0t660-12v90H0z" fill="#98a99c"/>
+  <path d="M0 970h2000v530H0z" fill="url(#s)"/><path d="M0 970h2000v530H0z" fill="url(#w)"/>
+  <path d="M1190 986q115-50 220-44l60-40 100 8q85-34 180-15t250 24v105z" fill="#667d67"/>
+  <path d="M1350 977l45-37 140-11 60 31 130 23z" fill="#4d665c"/>
+  <path d="M1580 924l15-158h52l17 158z" fill="#f8efdb" stroke="#a79581" stroke-width="4"/>
+  <path d="M1593 779h57v25h-57zM1584 864h74v23h-74z" fill="#b87560"/>
+  <path d="M1591 763h61l-7-25h-46z" fill="#596b62"/><path d="M1599 741v-23h45v23z" fill="#eacb87"/><path d="M1593 718l28-20 29 20z" fill="#596b62"/>
+  <path d="M0 1025l550-20-10 45L0 1130z" fill="#3c5958"/>
+  <path d="M450 1030l125-5-20 15-90 4z" fill="#f7eedc"/>
+</svg>

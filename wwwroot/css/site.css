@@ -127,6 +127,8 @@ h1 {
 }
 
 .harbor { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.scene-layer { opacity: 0; transition: opacity 4s ease-in-out; }
+.scene-layer.is-visible { opacity: 1; }
 .clouds { animation: cloud-drift 150s linear infinite; }
 @keyframes cloud-drift { to { transform: translateX(2000px); } }
 .clock-panel {
@@ -193,9 +195,14 @@ h1 {
 .media-card { margin-top: 24px; padding: 24px; background: #fffefa; border: 1px solid #dedacc; border-radius: 18px; }
 .media-card h2 { margin: 0; font-size: 20px; }
 .media-card p:not(.eyebrow), .media-card label, .status { font-size: 13px; line-height: 1.65; }
-#playlist-form { display: flex; gap: 10px; flex-wrap: wrap; }
-#playlist-form label { width: 100%; }
-#playlist { flex: 1 1 220px; min-width: 0; padding: 10px; border: 1px solid #adb3a7; border-radius: 8px; font: inherit; }
+#playlist-form, #video-form { display: flex; gap: 10px; flex-wrap: wrap; }
+#playlist-form label, #video-form label { width: 100%; }
+#playlist, #video-url { flex: 1 1 220px; min-width: 0; padding: 10px; border: 1px solid #adb3a7; border-radius: 8px; font: inherit; }
+.video-list { padding-left: 24px; }
+.video-list:empty { display: none; }
+.video-list li { padding: 4px 0; overflow-wrap: anywhere; font-size: 13px; }
+.video-list a { color: #54684e; }
+.primary-button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
 #player-region { margin-top: 14px; }
 #player-slot iframe { width: 100%; aspect-ratio: 16 / 9; min-height: 200px; border: 0; }
 .status { color: #505d48; margin: 8px 0 0; }

@@ -1,6 +1,8 @@
 ﻿import { setupPip } from "./timer-pip.js";
+import { setupHarborScenes } from "./harbor-scenes.js";
 
 (() => {
+    setupHarborScenes();
     const timerDisplay = document.querySelector("#timer");
     const startButton = document.querySelector("#start-button");
     const resetButton = document.querySelector("#reset-button");

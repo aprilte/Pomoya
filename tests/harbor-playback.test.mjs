@@ -28,7 +28,7 @@ test("a playing-track change starts a fresh eight-second fade from the currently
                 getImageData: () => ({ data: sampledPixels })
             }) }
         },
-        window: { YT: { PlayerState: { PLAYING: 1 }, Player: class {
+        window: { addEventListener() {}, localStorage: { getItem: () => null }, YT: { PlayerState: { PLAYING: 1 }, Player: class {
             constructor(_, options) { events = options.events; }
             getPlayerState() { return 1; }
             getVideoUrl() { return `https://www.youtube.com/watch?v=${activeId}`; }
